@@ -1,0 +1,10 @@
+USE CATALOG IDENTIFIER({{catalog}});
+
+CREATE SCHEMA IF NOT EXISTS bronze;
+CREATE SCHEMA IF NOT EXISTS silver;
+CREATE SCHEMA IF NOT EXISTS gold;
+
+CREATE TABLE IF NOT EXISTS gold.integration_probe (
+  probe_id STRING,
+  observed_at TIMESTAMP
+) USING DELTA;
