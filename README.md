@@ -31,6 +31,7 @@ your existing catalogs, keeping them distinct. The bundle does not enforce
 isolation if settings or permissions are changed. Catalogs must have managed
 storage configured, and the deploying identity must have permission to use the
 catalog, create schemas and tables, use the SQL warehouse, and deploy jobs.
+The SQL job requires a serverless or pro SQL warehouse.
 
 Install the [Databricks CLI](https://docs.databricks.com/aws/en/dev-tools/cli/install)
 and authenticate a profile for each workspace using an approved method. Do not
