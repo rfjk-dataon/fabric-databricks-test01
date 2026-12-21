@@ -1,0 +1,40 @@
+bundle:
+  name: fabric_databricks_warehouse
+
+variables:
+  warehouse_id:
+    description: ID of the SQL warehouse in the selected workspace
+  catalog:
+    description: Existing Unity Catalog catalog for the selected environment
+
+resources:
+  jobs:
+    initialize_warehouse:
+      name: initialize-fabric-warehouse-${bundle.target}
+      tasks:
+        - task_key: initialize
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ./sql/initialize.sql
+            parameters:
+              catalog: ${var.catalog}
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      catalog: warehouse_dev
+  test:
+    mode: production
+    workspace:
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: warehouse_test
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: warehouse_prod
